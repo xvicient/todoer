@@ -378,7 +378,11 @@ function groupView(scope) {
    ============================================================ */
 
 function editItem(listId, item) {
-    const input = h('input', { id: 'edit-task', class: 'field', type: 'text', value: item.name, maxlength: 200, autocomplete: 'off', enterkeyhint: 'done' });
+    const input = h('textarea', { id: 'edit-task', class: 'field field-multi', rows: 1, maxlength: 200, autocomplete: 'off', enterkeyhint: 'done' });
+    input.value = item.name;
+    const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; };
+    input.addEventListener('input', grow);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     const form = h('form', {
         class: 'sheet-form',
         onsubmit: (e) => {
@@ -403,6 +407,7 @@ function editItem(listId, item) {
     const close = showSheet({ title: 'Edit task', content: form });
     input.focus({ preventScroll: true });
     input.select();
+    grow();
 }
 
 function itemRow(listId, item) {
@@ -436,10 +441,13 @@ function listView(id) {
     const itemsEl = h('div', { class: 'items' });
     const tabs = makeTabs([['all', 'All'], ['todo', 'To do'], ['done', 'Done']], (v) => { filter = v; update(); });
 
-    const input = h('input', {
-        id: 'composer-input', class: 'composer-input', type: 'text', placeholder: 'Add a task…',
+    const input = h('textarea', {
+        id: 'composer-input', class: 'composer-input', rows: 1, placeholder: 'Add a task…',
         autocomplete: 'off', enterkeyhint: 'send', maxlength: 200, 'aria-label': 'New task'
     });
+    const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
+    input.addEventListener('input', grow);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); composer.requestSubmit(); } });
     const composer = h('form', {
         class: 'composer',
         onsubmit: (e) => {
@@ -448,6 +456,7 @@ function listView(id) {
             if (!v) { input.focus(); return; }
             S.addItem(id, v);
             input.value = '';
+            grow();
             input.focus();                       // keep the keyboard up for the next task
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
