@@ -378,7 +378,7 @@ function groupView(scope) {
    ============================================================ */
 
 function editItem(listId, item) {
-    const input = h('textarea', { id: 'edit-task', class: 'field field-multi', rows: 1, maxlength: 200, autocomplete: 'off', enterkeyhint: 'done' });
+    const input = h('textarea', { id: 'edit-task', class: 'field field-multi', rows: 1, maxlength: 1000, autocomplete: 'off', enterkeyhint: 'done' });
     input.value = item.name;
     const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; };
     input.addEventListener('input', grow);
@@ -443,7 +443,7 @@ function listView(id) {
 
     const input = h('textarea', {
         id: 'composer-input', class: 'composer-input', rows: 1, placeholder: 'Add a task…',
-        autocomplete: 'off', enterkeyhint: 'send', maxlength: 200, 'aria-label': 'New task'
+        autocomplete: 'off', enterkeyhint: 'send', maxlength: 1000, 'aria-label': 'New task'
     });
     const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
     input.addEventListener('input', grow);
